@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+<title>Security Admin Dashboard</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#0f172a;
+color:white;
+margin:0;
+}
+
+header{
+background:#020617;
+padding:20px;
+text-align:center;
+font-size:26px;
+}
+
+.container{
+padding:20px;
+}
+
+button{
+padding:10px 20px;
+background:#38bdf8;
+border:none;
+border-radius:5px;
+cursor:pointer;
+margin-bottom:20px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:#1e293b;
+margin-bottom:40px;
+}
+
+th,td{
+padding:12px;
+border-bottom:1px solid #333;
+text-align:left;
+}
+
+th{
+background:#020617;
+}
+
+.alert-box{
+background:#7f1d1d;
+padding:20px;
+border-radius:10px;
+margin-bottom:30px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+🛡 Security Operations Dashboard
+</header>
+
+<div class="container">
+
+<h2>User Access Logs</h2>
+
+<button onclick="loadLogs()">Load Access Logs</button>
+
+<table>
+
+<thead>
+<tr>
+<th>User</th>
+<th>Access Time</th>
+</tr>
+</thead>
+
+<tbody id="logTable">
+</tbody>
+
+</table>
+
+
+<h2>Security Alerts</h2>
+
+<button onclick="loadAlerts()">Load Security Alerts</button>
+
+<div id="alerts"></div>
+
+</div>
+
+<script>
+
+function loadLogs(){
+
+fetch("http://localhost:5000/admin/logins")
+
+.then(res=>res.json())
+
+.then(data=>{
+
+const table=document.getElementById("logTable")
+
+table.innerHTML=""
+
+data.forEach(log=>{
+
+const row=document.createElement("tr")
+
+row.innerHTML=
+`<td>${log.user}</td>
+<td>${log.time}</td>`
+
+table.appendChild(row)
+
+})
+
+})
+
+}
+
+
+function loadAlerts(){
+
+fetch("http://localhost:5000/admin/alerts")
+
+.then(res=>res.json())
+
+.then(data=>{
+
+const alertBox=document.getElementById("alerts")
+
+alertBox.innerHTML=""
+
+data.forEach(alert=>{
+
+const div=document.createElement("div")
+
+div.className="alert-box"
+
+div.innerHTML=
+`⚠ ${alert.type}<br>
+User: ${alert.username || "Unknown"}<br>
+Time: ${alert.time}`
+
+alertBox.appendChild(div)
+
+})
+
+})
+
+}
+
+</script>
+
+</body>
+
+</html>
